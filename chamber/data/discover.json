@@ -1,0 +1,67 @@
+
+[
+    {
+        "name": "Aba Geda Park",
+        "image": "images/aba-geda-park.webp",
+        "alt": "Green outdoor recreational area in Adama",
+        "address": "Adama, Oromia, Ethiopia",
+        "description": "A public recreational space where visitors can relax, enjoy the outdoors, and spend time with family.",
+        "maps": "Aba Geda Park Adama Ethiopia"
+    },
+    {
+        "name": "Adama Science and Technology University",
+        "image": "images/astu.webp",
+        "alt": "Campus of Adama Science and Technology University",
+        "address": "Adama, Oromia, Ethiopia",
+        "description": "A higher education institution that contributes to science, technology, research, and education.",
+        "maps": "Adama Science and Technology University Ethiopia"
+    },
+    {
+        "name": "Adama Market",
+        "image": "images/adama-market.webp",
+        "alt": "Local market and shops in Adama",
+        "address": "Adama, Oromia, Ethiopia",
+        "description": "Explore local products, traditional goods, clothing, and the commercial activities of the city.",
+        "maps": "Adama Market Ethiopia"
+    },
+    {
+        "name": "Adama Stadium",
+        "image": "images/adama-stadium.webp",
+        "alt": "Sports stadium in Adama",
+        "address": "Adama, Oromia, Ethiopia",
+        "description": "A sporting venue where people gather for football matches and other sporting activities.",
+        "maps": "Adama Stadium Ethiopia"
+    },
+    {
+        "name": "Koka Dam",
+        "image": "images/koka-dam.webp",
+        "alt": "Koka Dam and reservoir in Ethiopia",
+        "address": "Koka, Oromia, Ethiopia",
+        "description": "A dam and reservoir near Adama associated with water resources and hydroelectric power.",
+        "maps": "Koka Dam Ethiopia"
+    },
+    {
+        "name": "Great Rift Valley",
+        "image": "images/rift-valley.webp",
+        "alt": "Landscape of the Great Rift Valley in Ethiopia",
+        "address": "Oromia, Ethiopia",
+        "description": "Explore the natural scenery and beautiful landscapes of Ethiopia's Great Rift Valley.",
+        "maps": "Great Rift Valley Oromia Ethiopia"
+    },
+    {
+        "name": "Adama City Center",
+        "image": "images/adama-city.webp",
+        "alt": "Buildings and streets in Adama city",
+        "address": "Adama, Oromia, Ethiopia",
+        "description": "Discover the city's commercial center, local businesses, shops, and everyday urban life.",
+        "maps": "Adama city center Ethiopia"
+    },
+    {
+        "name": "Bishoftu Lakes",
+        "image": "images/bishoftu-lakes.webp",
+        "alt": "A crater lake surrounded by green landscape in Bishoftu",
+        "address": "Bishoftu, Oromia, Ethiopia",
+        "description": "Discover the volcanic crater lakes and natural scenery around Bishoftu.",
+        "maps": "Bishoftu crater lakes Ethiopia"
+    }
+]
