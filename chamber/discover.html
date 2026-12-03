@@ -2,107 +2,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Discover Adama | Oromia Chamber of Commerce</title>
-    <meta name="description" content="Discover attractions, local places, and destinations in Adama and the surrounding Oromia region of Ethiopia.">
-    <meta name="author" content="Debela Mendara Refisa">
+  <meta name="description" content="Discover Adama and surrounding destinations in Oromia, Ethiopia. Explore parks, markets, educational institutions, and beautiful landscapes.">
+  <meta name="author" content="Debela Mendara Refisa">
 
-    <link rel="stylesheet" href="styles/normalize.css">
-    <link rel="stylesheet" href="styles/base.css">
-    <link rel="stylesheet" href="styles/larger.css">
-    <link rel="stylesheet" href="styles/discover.css">
-    <link rel="icon" href="images/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Discover Adama | Oromia Chamber of Commerce">
+  <meta property="og:description" content="Explore Adama's attractions, local destinations, and beautiful landscapes in Oromia, Ethiopia.">
+  <meta property="og:image" content="https://debelkoot.github.io/wdd231/chamber/images/adama-city.webp">
+  <meta property="og:url" content="https://debelkoot.github.io/wdd231/chamber/discover.html">
 
-    <script src="scripts/navigation.js" defer></script>
-    <script src="scripts/dates.js" defer></script>
-    <script src="scripts/discover.js" defer></script>
+  <title>Discover Adama | Oromia Chamber of Commerce</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="images/chamber-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles/normalize.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/larger.css">
+  <link rel="stylesheet" href="styles/discover.css">
+
+  <script src="scripts/navigation.js" defer></script>
+  <script src="scripts/dates.js" defer></script>
+  <script src="scripts/discover.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <div class="header-container">
-            <img src="images/chamber-logo.webp"
-                 alt="Oromia Chamber of Commerce logo"
-                 width="60"
-                 height="60">
+  <header>
+    <div class="header-container">
+      <img src="images/chamber-logo.webp" alt="Oromia Chamber of Commerce logo" width="70" height="70">
 
-            <div class="site-title">
-                <span>Oromia</span>
-                <p>Chamber of Commerce</p>
-            </div>
+      <div class="site-title">
+        <h1>Oromia Chamber of Commerce</h1>
+        <p>Connecting Businesses, Building Communities</p>
+      </div>
 
-            <button id="menu-button"
-                    type="button"
-                    aria-label="Toggle Navigation Menu"
-                    aria-expanded="false">
-                &#9776;
-            </button>
-        </div>
+      <button id="menu-button" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
 
-        <nav id="primary-nav" aria-label="Main navigation">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="directory.html">Directory</a></li>
-                <li><a href="join.html">Join</a></li>
-                <li>
-                    <a href="discover.html"
-                       class="active"
-                       aria-current="page">Discover</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    <nav id="primary-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="directory.html">Directory</a>
+      <a href="join.html">Join</a>
+      <a href="discover.html" class="active" aria-current="page">Discover</a>
+    </nav>
+  </header>
 
-    <main class="discover-main">
-        <h1>Discover Adama</h1>
+  <main class="discover-main">
+    <div class="page-heading">
+      <h2>Discover Adama</h2>
+      <p>Explore interesting places and destinations in Adama and the surrounding Oromia region.</p>
+    </div>
 
-        <p class="discover-intro">
-            Explore interesting places, local attractions, and beautiful
-            destinations in Adama and the surrounding Oromia region.
-        </p>
+    <p id="visit-message" class="visit-message" aria-live="polite"></p>
 
-        <section class="visit-message" aria-labelledby="visit-heading">
-            <h2 id="visit-heading">Welcome to Adama!</h2>
-            <p id="visit-message" aria-live="polite">
-                Welcome! Explore interesting places in our community.
-            </p>
-        </section>
+    <section class="discover-section" aria-labelledby="places-heading">
+      <h2 id="places-heading">Places to Discover</h2>
+      <div id="discover-cards" class="discover-grid">
+        <p>Loading places to discover...</p>
+      </div>
+    </section>
+  </main>
 
-        <section class="attractions-section"
-                 aria-labelledby="attractions-heading">
-            <h2 id="attractions-heading">Places to Discover</h2>
+  <footer>
+    <div class="footer-info">
+      <h2>Oromia Chamber of Commerce</h2>
+      <p>Adama, Oromia, Ethiopia</p>
+      <p>Email: info@oromiachamber.org</p>
+      <p>Phone: +251 22 111 0000</p>
+    </div>
 
-            <div id="discover-cards" class="discover-grid">
-                <p>Loading places...</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-info">
-            <p><strong>Oromia Chamber of Commerce</strong></p>
-            <p>Adama / Finfinne, Oromia, Ethiopia</p>
-            <p>
-                <a href="mailto:info@oromiachamber.org">
-                    info@oromiachamber.org
-                </a>
-                |
-                <a href="tel:+251221110000">
-                    +251 22 111 0000
-                </a>
-            </p>
-        </div>
-
-        <div class="footer-meta">
-            <p>WDD 231 Class Project | Debela Mendara Refisa</p>
-            <p>
-                &copy; <span id="currentyear"></span>
-                Oromia Chamber of Commerce
-            </p>
-            <p id="lastModified"></p>
-        </div>
-    </footer>
+    <div class="footer-meta">
+      <p>WDD231 Class Project</p>
+      <p>Debela Mendara Refisa</p>
+      <p>&copy; <span id="currentyear"></span> Oromia Chamber of Commerce</p>
+      <p>Last modified: <span id="lastModified"></span></p>
+    </div>
+  </footer>
 </body>
 </html>
