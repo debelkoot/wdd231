@@ -1,122 +1,95 @@
 
-const discoverCards = document.querySelector("#discover-cards");
+const cardsContainer = document.querySelector("#discover-cards");
 const visitMessage = document.querySelector("#visit-message");
 
-async function getAttractions() {
-    try {
-        const response = await fetch("data/discover.json");
-
-        if (!response.ok) {
-            throw new Error(`HTTP error: ${response.status}`);
-        }
-
-        const attractions = await response.json();
-
-        if (!Array.isArray(attractions) || attractions.length !== 8) {
-            throw new Error("The attraction data must contain eight places.");
-        }
-
-        displayAttractions(attractions);
-
-    } catch (error) {
-        console.error("Error loading attractions:", error);
-        discoverCards.textContent =
-            "The places could not be loaded. Please try again later.";
-    }
-}
-
-function displayAttractions(attractions) {
-    discoverCards.innerHTML = "";
-
-    attractions.forEach((place, index) => {
-        const card = document.createElement("article");
-        card.className = "discover-card";
-        card.style.gridArea = `item${index + 1}`;
-
-        const heading = document.createElement("h2");
-        heading.textContent = place.name;
-
-        const figure = document.createElement("figure");
-        const image = document.createElement("img");
-
-        image.src = place.image;
-        image.alt = place.alt;
-        image.width = 300;
-        image.height = 200;
-        image.loading = "lazy";
-        image.decoding = "async";
-
-        figure.appendChild(image);
-
-        const address = document.createElement("address");
-        address.textContent = place.address;
-
-        const description = document.createElement("p");
-        description.textContent = place.description;
-
-        const button = document.createElement("a");
-        button.className = "learn-more";
-        button.textContent = "Learn More";
-        button.href =
-            `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.maps)}`;
-        button.target = "_blank";
-        button.rel = "noopener noreferrer";
-        button.setAttribute(
-            "aria-label",
-            `Find ${place.name} on Google Maps`
-        );
-
-        card.append(
-            heading,
-            figure,
-            address,
-            description,
-            button
-        );
-
-        discoverCards.appendChild(card);
-    });
-}
+const LAST_VISIT_KEY = "adamaDiscoverLastVisit";
 
 function displayVisitMessage() {
-    const currentDate = Date.now();
-    const storageKey = "adamaDiscoverLastVisit";
+  const now = Date.now();
+  const previousVisit = localStorage.getItem(LAST_VISIT_KEY);
 
-    try {
-        const lastVisit = localStorage.getItem(storageKey);
+  if (!previousVisit) {
+    visitMessage.textContent =
+      "Welcome! Let us know if you have any questions about the places in Adama.";
+  } else {
+    const elapsedTime = now - Number(previousVisit);
+    const days = Math.floor(elapsedTime / (1000 * 60 * 60 * 24));
 
-        if (!lastVisit) {
-            visitMessage.textContent =
-                "Welcome! Let us help you discover interesting places in Adama.";
-        } else {
-            const difference = currentDate - Number(lastVisit);
-            const days = Math.floor(
-                difference / (1000 * 60 * 60 * 24)
-            );
-
-            if (!Number.isFinite(difference) || difference < 0) {
-                visitMessage.textContent =
-                    "Welcome back! Enjoy discovering Adama.";
-            } else if (days === 0) {
-                visitMessage.textContent =
-                    "Back so soon! Awesome! Thanks for visiting again.";
-            } else if (days === 1) {
-                visitMessage.textContent =
-                    "You last visited 1 day ago. Welcome back!";
-            } else {
-                visitMessage.textContent =
-                    `You last visited ${days} days ago. Welcome back!`;
-            }
-        }
-
-        localStorage.setItem(storageKey, currentDate.toString());
-
-    } catch (error) {
-        console.error("Local storage is unavailable:", error);
-        visitMessage.textContent =
-            "Welcome! Enjoy discovering interesting places in Adama.";
+    if (days < 1) {
+      visitMessage.textContent = "Welcome back! You visited this page less than a day ago.";
+    } else if (days === 1) {
+      visitMessage.textContent = "Welcome back! Your last visit was yesterday.";
+    } else {
+      visitMessage.textContent = `Welcome back! Your last visit was ${days} days ago.`;
     }
+  }
+
+  localStorage.setItem(LAST_VISIT_KEY, String(now));
+}
+
+function createPlaceCard(place) {
+  const card = document.createElement("article");
+  card.classList.add("discover-card");
+
+  const heading = document.createElement("h3");
+  heading.textContent = place.name;
+
+  const figure = document.createElement("figure");
+  const image = document.createElement("img");
+
+  image.src = place.image;
+  image.alt = place.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.width = 600;
+  image.height = 400;
+
+  figure.appendChild(image);
+
+  const address = document.createElement("address");
+  address.textContent = place.address;
+
+  const description = document.createElement("p");
+  description.textContent = place.description;
+
+  const link = document.createElement("a");
+  link.href = place.maps;
+  link.textContent = "Learn More";
+  link.classList.add("learn-more");
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", `Learn more about ${place.name} on Google Maps`);
+
+  card.append(heading, figure, address, description, link);
+
+  return card;
+}
+
+async function loadPlaces() {
+  try {
+    const response = await fetch("data/discover.json");
+
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const places = await response.json();
+
+    if (!Array.isArray(places) || places.length !== 8) {
+      throw new Error("The discovery data must contain exactly eight places.");
+    }
+
+    cardsContainer.replaceChildren();
+
+    places.forEach((place) => {
+      cardsContainer.appendChild(createPlaceCard(place));
+    });
+  } catch (error) {
+    cardsContainer.textContent =
+      "Sorry, the discovery places could not be loaded. Please try again later.";
+    console.error("Error loading discovery data:", error);
+  }
 }
 
 displayVisitMessage();
-getAttractions();
+loadPlaces();
