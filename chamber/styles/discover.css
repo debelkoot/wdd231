@@ -1,193 +1,184 @@
 
-/* =====================================
-   DISCOVER PAGE
-===================================== */
+/* Discover Page */
+
+body {
+  font-family: "Open Sans", sans-serif;
+  color: #172b3a;
+  background-color: #f3f6f8;
+}
+
+h1,
+h2,
+h3,
+button,
+.learn-more {
+  font-family: "Roboto", sans-serif;
+}
 
 .discover-main {
-    max-width: 1200px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 1.5rem;
-    box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
 }
 
-.discover-main h1 {
-    text-align: center;
-    color: #173b57;
-    margin-bottom: 0.5rem;
+.page-heading {
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
-.discover-intro {
-    max-width: 750px;
-    margin: 0 auto 2rem;
-    text-align: center;
-    line-height: 1.7;
-    color: #333333;
+.page-heading h2 {
+  color: #173b57;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
 }
 
-/* VISIT MESSAGE */
+.page-heading p {
+  line-height: 1.6;
+}
 
 .visit-message {
-    background-color: #edf3f7;
-    color: #173b57;
-    border-left: 5px solid #174a70;
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    margin: 1.5rem 0 2rem;
+  background-color: #e2edf4;
+  border-left: 5px solid #174a70;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  line-height: 1.6;
 }
 
-.visit-message h2 {
-    margin-top: 0;
-    font-size: 1.25rem;
+.discover-section > h2 {
+  color: #173b57;
+  margin-bottom: 1.25rem;
 }
-
-.visit-message p {
-    margin-bottom: 0;
-    line-height: 1.6;
-}
-
-/* ATTRACTIONS */
-
-.attractions-section > h2 {
-    text-align: center;
-    color: #173b57;
-    margin-bottom: 1.5rem;
-}
-
-/* MOBILE: 320px TO 640px */
 
 .discover-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-areas:
-        "item1"
-        "item2"
-        "item3"
-        "item4"
-        "item5"
-        "item6"
-        "item7"
-        "item8";
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  grid-template-areas:
+    "item1"
+    "item2"
+    "item3"
+    "item4"
+    "item5"
+    "item6"
+    "item7"
+    "item8";
 }
 
 .discover-card {
-    min-width: 0;
-    padding: 1rem;
-    border: 1px solid #c8d0d6;
-    border-radius: 8px;
-    background-color: #ffffff;
-    color: #222222;
-    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.10);
-    display: flex;
-    flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid #d5dfe6;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-.discover-card h2 {
-    color: #173b57;
-    font-size: 1.2rem;
-    line-height: 1.4;
-    text-align: center;
-    margin: 0 0 1rem;
+.discover-card:nth-child(1) { grid-area: item1; }
+.discover-card:nth-child(2) { grid-area: item2; }
+.discover-card:nth-child(3) { grid-area: item3; }
+.discover-card:nth-child(4) { grid-area: item4; }
+.discover-card:nth-child(5) { grid-area: item5; }
+.discover-card:nth-child(6) { grid-area: item6; }
+.discover-card:nth-child(7) { grid-area: item7; }
+.discover-card:nth-child(8) { grid-area: item8; }
+
+.discover-card h3 {
+  color: #173b57;
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
 }
 
 .discover-card figure {
-    margin: 0 0 1rem;
-    overflow: hidden;
-    border-radius: 6px;
+  margin: 0 0 1rem;
+  overflow: hidden;
+  border-radius: 6px;
 }
 
 .discover-card img {
-    display: block;
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
 
 .discover-card address {
-    font-style: normal;
-    font-weight: 600;
-    color: #333333;
-    margin-bottom: 0.75rem;
+  font-style: normal;
+  color: #354b5d;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .discover-card p {
-    line-height: 1.6;
-    margin-top: 0;
-    flex-grow: 1;
+  line-height: 1.6;
+  flex-grow: 1;
 }
 
 .learn-more {
-    display: inline-block;
-    align-self: flex-start;
-    background-color: #174a70;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 0.7rem 1.1rem;
-    border-radius: 5px;
-    margin-top: 0.5rem;
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #173b57;
+  color: #ffffff;
+  padding: 0.7rem 1rem;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 0.75rem;
 }
 
 .learn-more:hover,
 .learn-more:focus {
-    background-color: #0d304b;
-    color: #ffffff;
-    text-decoration: underline;
+  background-color: #0d304b;
+  text-decoration: underline;
 }
 
-/* TABLET: 641px TO 1024px */
+.learn-more:focus-visible {
+  outline: 3px solid #e09b25;
+  outline-offset: 3px;
+}
+
+/* Tablet: two columns and named grid areas */
 
 @media screen and (min-width: 641px) and (max-width: 1024px) {
-    .discover-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-areas:
-            "item1 item2"
-            "item3 item3"
-            "item4 item5"
-            "item6 item7"
-            "item8 item8";
-    }
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "item1 item2"
+      "item3 item4"
+      "item5 item6"
+      "item7 item8";
+  }
 }
 
-/* DESKTOP: 1025px AND ABOVE */
+/* Desktop: three columns and named grid areas */
 
 @media screen and (min-width: 1025px) {
-    .discover-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        grid-template-areas:
-            "item1 item1 item2"
-            "item3 item4 item2"
-            "item5 item6 item6"
-            "item7 item8 item8";
-    }
+  .discover-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "item1 item2 item3"
+      "item4 item5 item6"
+      "item7 item8 item8";
+  }
 }
 
-/* HOVER EFFECT: LARGER SCREENS ONLY */
+/* Hover effects only on devices with a suitable pointer */
 
 @media screen and (min-width: 641px) and (hover: hover) {
-    .discover-card img {
-        transition: transform 0.3s ease, filter 0.3s ease;
-    }
+  .discover-card img {
+    transition: transform 0.3s ease;
+  }
 
-    .discover-card:hover img {
-        transform: scale(1.05);
-        filter: brightness(1.08);
-    }
-}
+  .discover-card:hover img {
+    transform: scale(1.04);
+  }
 
-/* SMALL SCREEN SAFETY */
+  .discover-card {
+    transition: box-shadow 0.3s ease;
+  }
 
-@media screen and (max-width: 360px) {
-    .discover-main {
-        padding: 1rem;
-    }
-
-    .discover-card {
-        padding: 0.75rem;
-    }
-
-    .discover-card img {
-        height: 170px;
-    }
+  .discover-card:hover {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.15);
+  }
 }
